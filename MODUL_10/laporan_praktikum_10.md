@@ -4,29 +4,29 @@
 
 ## Dasar Teori
 
-isi dengan penjelasan dasar teori disertai referensi jurnal (gunakan kurung siku [] untuk pernyataan yang mengambil refernsi dari jurnal).
-contoh :
-Linked list atau yang disebut juga senarai berantai adalah Salah satu bentuk struktur data yang berisi kumpulan data yang tersusun secara sekuensial, saling bersambungan, dinamis, dan terbatas[1]. Linked list terdiri dari sejumlah node atau simpul yang dihubungkan secara linier dengan bantuan pointer.
+### A. Tree<br/>
 
-### A. ...<br/>
+Tree merupakan salah satu struktur data non-linear yang terdiri atas sekumpulan node yang saling terhubung membentuk hubungan hierarkis antara parent dan child. Struktur tree digunakan untuk merepresentasikan data yang memiliki hubungan bertingkat sehingga memudahkan proses pencarian, penyisipan, dan penghapusan data dibandingkan struktur data linear pada kondisi tertentu [1].
 
-...
+#### 1. Komponen Tree
 
-#### 1. ...
+Komponen utama dalam tree meliputi root, parent, child, sibling, leaf node, dan subtree. Root merupakan node paling atas yang tidak memiliki parent. Parent adalah node yang memiliki child, sedangkan child merupakan node turunan dari parent. Sibling adalah node yang memiliki parent yang sama. Leaf node adalah node yang tidak mempunyai child, sedangkan subtree merupakan bagian dari tree yang juga membentuk tree tersendiri [2].
 
-#### 2. ...
+#### 2. Traversal Tree
 
-#### 3. ...
+Traversal adalah proses mengunjungi setiap node dalam tree dengan aturan tertentu. Terdapat tiga metode traversal yang umum digunakan yaitu PreOrder (root-kiri-kanan), InOrder (kiri-root-kanan), dan PostOrder (kiri-kanan-root). Traversal digunakan untuk menampilkan, mencari, atau memproses data yang tersimpan pada tree [1].
 
-### B. ...<br/>
+### B. Binary Search Tree<br/>
 
-...
+Binary Search Tree (BST) adalah jenis binary tree yang memiliki aturan bahwa nilai pada subtree kiri selalu lebih kecil daripada node induk, sedangkan nilai pada subtree kanan selalu lebih besar daripada node induk [2]. Dengan aturan tersebut, BST memungkinkan proses pencarian data dilakukan secara lebih efisien dibandingkan pencarian linear pada struktur data biasa [3].
 
-#### 1. ...
+#### 1. Operasi pada Binary Search Tree
 
-#### 2. ...
+Operasi dasar pada BST meliputi insertion (penyisipan), searching (pencarian), dan deletion (penghapusan). Penyisipan dilakukan dengan membandingkan nilai yang akan dimasukkan terhadap node yang sedang dikunjungi hingga ditemukan posisi yang sesuai. Pencarian dilakukan dengan menelusuri subtree kiri atau kanan berdasarkan hasil perbandingan nilai. Penghapusan node memiliki beberapa kondisi, yaitu menghapus leaf node, node dengan satu child, atau node dengan dua child yang biasanya menggunakan node predecessor atau successor sebagai pengganti [2].
 
-#### 3. ...
+#### 2. mplementasi BST Menggunakan Linked List
+
+Implementasi BST dapat dilakukan menggunakan representasi linked list, yaitu setiap node mempunyai field data serta dua pointer yang menunjuk ke child kiri dan child kanan. Pendekatan ini memberikan fleksibilitas dalam alokasi memori karena node dapat dibuat secara dinamis sesuai kebutuhan program [3].
 
 ## Guided
 
@@ -744,16 +744,20 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided 1_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided1-1.png)
+![Screenshot Output Unguided 1_1](https://github.com/akhsansabili3370-design/109082500062_Akhsan-Sabili-STRUKTUR_DATA/blob/main/MODUL_10/screenshoot/ss_1.png)
 
 
-penjelasan unguided 1
+Program diatas adalah implementasi binary seach tree. Pada file bstree, didefinisikan struktur node yang berisi data bertipe integer serta pointer ke anak kiri dan kanan, beserta deklarasi fungsi fungsi BST. File bstree berisi implementasi operasi BST seperti alokasi node baru, penyisipan data sesuai aturan BST, pencarian node, traversing tree, perhitungan jumlah node, total nilai seluruh node, serta kedalaman pohon menggunakan teknik rekursif. Sementara itu, file main berfungsi sebagai program utama yang membuat beberapa BST, memasukkan sejumlah data ke dalam tree, menampilkan isi tree dengan metode traversal, serta menghitung kedalaman, jumlah node, dan total nilai data yang tersimpan. 
 
 
 ## Kesimpulan
 
-...
+Pada praktikum ini saya belajar Abstract Data Type (ADT) Binary Search Tree menggunakan struktur linked list dalam bahasa C++. Program mampu melakukan berbagai operasi dasar BST seperti penyisipan node, pencarian data, traversal InOrder, PreOrder, dan PostOrder, serta menghitung jumlah node, total nilai data, dan kedalaman tree. Hasil implementasi menunjukkan bahwa Binary Search Tree merupakan struktur data yang efektif untuk menyimpan dan mengelola data secara terurut sehingga proses pencarian dan pengolahan data dapat dilakukan dengan lebih efisien. Selain itu, penggunaan linked list memungkinkan alokasi memori yang dinamis sesuai kebutuhan jumlah node yang disimpan dalam tree.
 
 ## Referensi
 
-[1] 
+[1] T. H. Cormen, C. E. Leiserson, R. L. Rivest, dan C. Stein, Introduction to Algorithms, 3rd ed. Cambridge, MA: MIT Press, 2009.
+
+<br>[2] M. A. Weiss, Data Structures and Algorithm Analysis in C++, 4th ed. Boston: Pearson, 2014.
+
+<br>[3] S. Sahni, Data Structures, Algorithms, and Applications in C++, 2nd ed. New York: McGraw-Hill, 2005.
