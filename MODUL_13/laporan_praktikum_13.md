@@ -4,29 +4,36 @@
 
 ## Dasar Teori
 
-isi dengan penjelasan dasar teori disertai referensi jurnal (gunakan kurung siku [] untuk pernyataan yang mengambil refernsi dari jurnal).
-contoh :
-Linked list atau yang disebut juga senarai berantai adalah Salah satu bentuk struktur data yang berisi kumpulan data yang tersusun secara sekuensial, saling bersambungan, dinamis, dan terbatas[1]. Linked list terdiri dari sejumlah node atau simpul yang dihubungkan secara linier dengan bantuan pointer.
 
-### A. ...<br/>
+### A. Linked List dan Variasinya<br/>
 
-...
+Linked list atau senarai berantai adalah struktur data linier berbentuk rantai node. Setiap node menyimpan nilai data dan pointer yang menunjuk ke node berikutnya. Berbeda dengan array, node pada linked list tidak harus berada di alamat memori yang berdekatan, melainkan dihubungkan melalui pointer [1].
 
-#### 1. ..
+#### 1. Konsep Dasar dan Node
 
-#### 2. ...
+Node dibangun dari sebuah struct, sedangkan penghubungnya (link) adalah komponen bertipe pointer yang berada di dalam node tersebut [1]. Karena memorinya dialokasikan secara dinamis, elemen dapat ditambah atau dihapus tanpa memindahkan elemen lain dan tanpa menentukan ukuran awal [1]. Di sisi lain, mengakses elemen tertentu harus dimulai dari awal list sehingga berkompleksitas O(n), dan pointer menambah penggunaan memori pada setiap node [2].
 
-#### 3. ...
+#### 2. Doubly Linked List
 
-### B. ...<br/>
+Doubly linked list memiliki dua pointer pada setiap node, yaitu pointer ke node sebelumnya (prev) dan ke node berikutnya (next). Dengan begitu penelusuran dapat dilakukan ke dua arah, dan penyisipan maupun penghapusan node berjalan cepat [2]. Struktur ini efisien untuk navigasi dan penghapusan, dan menghapus elemen di tengah list lebih ringan dibanding array karena tidak perlu menggeser elemen lain [3]. Pada praktikum ini, list induk maupun list anak sama-sama menggunakan konsep doubly linked list dengan pointer first, last, next, dan prev.
 
-...
+#### 3. Circular Linked List
 
-#### 1. ...
+Pada circular linked list, node terakhir menunjuk kembali ke node pertama sehingga list membentuk lingkaran [2]. Akibatnya tidak ada pointer yang bernilai NULL, dan penelusuran dihentikan ketika sudah kembali ke node pertama, bukan ketika bertemu NULL [4]. Saat menambah atau menghapus node di depan atau di belakang, node terakhir harus disambungkan kembali ke node pertama agar list tetap melingkar [4]. Variasinya ada dua, yaitu singly circular dan doubly circular [2]. Pada praktikum ini digunakan singly circular linked list untuk menyimpan data mahasiswa (nama, NIM, jenis kelamin, dan IPK).
 
-#### 2. ...
+### B. Multi Linked List<br/>
 
-#### 3. ...
+#### 1. Konsep Induk-Anak
+
+Multi linked list adalah linked list yang memiliki lebih dari dua variabel pointer [4]. Pada praktikum ini, konsep tersebut diwujudkan sebagai list induk (parent) yang setiap node-nya menyimpan list anak (child) miliknya sendiri. Struktur ini cocok untuk data berhierarki satu-ke-banyak. Contohnya pada program Guided, kategori "Makanan Berat" sebagai induk memiliki anak berupa menu "Nasi Goreng Spesial" dan "Ayam Bakar Madu", masing-masing dengan ID, nama, dan harga.
+
+#### 2. Operasi pada Multi Linked List
+
+Operasi dasarnya mencakup pembuatan list, penyisipan (di awal, setelah node tertentu, dan di akhir), penghapusan, pencarian, pembaruan data, serta penampilan data. Semuanya tersedia di kedua level, yaitu induk dan anak. Untuk menambah atau menghapus anak, node induknya harus ditemukan terlebih dahulu. Ketika sebuah induk dihapus, seluruh anaknya ikut dihapus agar tidak ada node anak yang tertinggal tanpa induk.
+
+#### 3. Alokasi Memori dan ADT
+
+Setiap node dibuat dengan alokasi memori dinamis (`new`) dan harus dibebaskan kembali (`delete`) setelah tidak dipakai. Programmer perlu mengalokasikan dan membebaskan memori secara efisien agar sumber daya tidak terbuang [1]. Pengelolaan memori dinamis yang kurang baik juga berisiko menimbulkan referensi yang rusak [2]. Karena itu, praktikum ini menyediakan fungsi alokasi dan dealokasi terpisah untuk node induk dan node anak. Seluruh operasi dikemas dalam ADT, dengan deklarasi di file header (.h) dan implementasi di file (.cpp).
 
 ## Guided
 
@@ -1290,7 +1297,7 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided 1_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 1_1](https://github.com/akhsansabili3370-design/109082500062_Akhsan-Sabili-STRUKTUR_DATA/blob/main/MODUL_13/screenshot/ss_soal1.png)
 
 Program diatas adalah multi linked list yang terdiri dari list induk dan list anak, di mana setiap elemen induk memiliki list anaknya sendiri. Kedua list tersebut menggunakan konsep doubly linked list, sehingga tiap elemen terhubung ke elemen sebelum dan sesudahnya melalui pointer next dan prev. Pada program tersebut terdapat operasi untuk membuat list, menambah elemen di awal, setelah elemen tertentu, dan di akhir, mencari, menghitung, menampilkan, serta menghapus elemen. Untuk menambah atau menghapus anak, induknya harus dicari terlebih dahulu, dan ketika induk dihapus lalu didealokasi, seluruh anaknya ikut terhapus.
 
@@ -1531,17 +1538,23 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided 2_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 2_1](https://github.com/akhsansabili3370-design/109082500062_Akhsan-Sabili-STRUKTUR_DATA/blob/main/MODUL_13/screenshot/ss1_soal2.png)
+
+![Screenshot Output Unguided 2_2](https://github.com/akhsansabili3370-design/109082500062_Akhsan-Sabili-STRUKTUR_DATA/blob/main/MODUL_13/screenshot/ss2_soal2.png)
 
 Program diatas adalah circular singly linked list untuk menyimpan data mahasiswa berupa nama, NIM, jenis kelamin, dan IPK. Ciri utamanya adalah elemen terakhir menunjuk kembali ke elemen pertama, sehingga list membentuk lingkaran. Lalu pada program tsb terdapat operasi insert dan delete di awal, setelah elemen tertentu, dan di akhir, pencarian mahasiswa berdasarkan NIM, serta menampilkan seluruh data. Penelusuran list dilakukan dengan perulangan yang berhenti ketika sudah kembali ke elemen pertama, bukan ketika bertemu NULL seperti pada linked list biasa. 
 
 
 ## Kesimpulan
 
-...
+Praktikum ini menunjukkan bahwa multi linked list dapat merepresentasikan data berhierarki dengan baik. Pada program Guided, kategori menu restoran menyimpan daftar menu sendiri-sendiri seperti shild and parent, dan pada Unguided 1 konsep yang sama diterapkan lewat ADT multilist dengan operasi insert, delete, find, serta hitung dan tampil data. Penggunaan doubly linked list di kedua level membuat penyisipan dan penghapusan node lebih fleksibel karena setiap node mengenali node sebelum dan sesudahnya. Salah satu poin penting yang dipelajari adalah bahwa operasi pada anak mensyaratkan pencarian induk terlebih dahulu, dan penghapusan induk harus diikuti dealokasi seluruh anaknya agar tidak terjadi kebocoran memori. Pada Unguided 2, circular singly linked list untuk data mahasiswa memperlihatkan perbedaan utama dari linked list biasa: node terakhir menunjuk ke node pertama, sehingga penelusuran memakai perulangan yang berhenti saat kembali ke node pertama, bukan saat bertemu NULL. Karena ADT-nya hanya menyimpan pointer first, penyisipan dan penghapusan di akhir list memerlukan penelusuran terlebih dahulu untuk menemukan node terakhir.
 
 ## Referensi
 
-[1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN.
-<br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>...
+[1] M. R. A. Fitra, A. A. S. Effendi, and F. Ramadhani, "Implementasi Python dalam Pengolahan Data Pribadi Mahasiswa Ilmu Komputer Angkatan 23 pada Universitas Negeri Medan Menggunakan Struktur Data Linked List," JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 1, pp. 51–58, Feb. 2025.
+
+<br>[2] R. D. Setiyawan, D. Hermawan, A. F. Abdillah, A. Mujayanah, and R. Vindua, "Penggunaan Struktur Data Stack dalam Pemrograman C++ dengan Pendekatan Array dan Linked List," JUTECH (Journal Education and Technology), vol. 5, no. 2, pp. 484–497, Des. 2024.
+
+<br>[3] T. R. Y. Saketang, G. R. Pandiangan, F. A. Matondang, and R. I. Situmorang, "Implementasi Struktur Data Stack pada Sistem Recently Played Music Streaming Berbasis Prinsip LIFO," JPIM: Jurnal Penelitian Ilmiah Multidisipliner, vol. 2, no. 3, pp. 1192–1197, 2025.
+
+<br>[4] M. B. Ulum, Modul Kuliah Struktur Data: Linked List. Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Esa Unggul, 2018.
