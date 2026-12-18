@@ -1,32 +1,38 @@
-# <h1 align="center">Laporan Praktikum Modul 1 - Codeblocks IDE & Pengenalan Bahas C++ (Bagian Pertama)</h1>
+# <h1 align="center">Laporan Praktikum Modul 14 - GRAPH</h1>
 
 <p align="center">Akhsan Sabili - 109082500062</p>
 
 ## Dasar Teori
 
-isi dengan penjelasan dasar teori disertai referensi jurnal (gunakan kurung siku [] untuk pernyataan yang mengambil refernsi dari jurnal).
-contoh :
-Linked list atau yang disebut juga senarai berantai adalah Salah satu bentuk struktur data yang berisi kumpulan data yang tersusun secara sekuensial, saling bersambungan, dinamis, dan terbatas[1]. Linked list terdiri dari sejumlah node atau simpul yang dihubungkan secara linier dengan bantuan pointer.
+### A. Graph<br/>
 
-### A. ...<br/>
+Graph merupakan salah satu struktur data nonlinier yang digunakan untuk menggambarkan hubungan antara sejumlah objek. Graph terdiri dari kumpulan simpul atau vertex dan sisi atau edge yang menghubungkan antarsimpul. Struktur data graph banyak digunakan untuk merepresentasikan jaringan komputer, sistem transportasi, dan hubungan antardata [1].
 
-...
+#### 1. Graph Tidak Berarah (Undirected Graph)
 
-#### 1. ...
+Graph tidak berarah merupakan jenis graph yang memiliki sisi tanpa arah tertentu. Hubungan antara dua simpul bersifat dua arah sehingga apabila simpul A terhubung dengan simpul B, maka simpul B juga terhubung dengan simpul A. Graph jenis ini dapat digunakan untuk menggambarkan hubungan yang bersifat timbal balik [2].
 
-#### 2. ...
+#### 2. Vertex dan Edge
 
-#### 3. ...
+Vertex merupakan elemen dasar graph yang digunakan untuk menyimpan informasi, sedangkan edge merupakan penghubung antara dua vertex. Jumlah edge yang terhubung dengan suatu vertex disebut derajat atau degree. Kedua komponen ini berperan penting dalam membentuk struktur dan hubungan antarsimpul pada graph [1].
 
-### B. ...<br/>
+#### 3. Adjacency List
 
-...
+Adjacency list merupakan metode representasi graph dengan menyimpan daftar simpul yang terhubung dengan setiap vertex. Representasi ini dapat diimplementasikan menggunakan linked list sehingga hubungan antarsimpul dapat dikelola secara dinamis. Adjacency list membutuhkan ruang penyimpanan sebesar O(V + E), dengan V sebagai jumlah vertex dan E sebagai jumlah edge [2].
 
-#### 1. ...
+### B. Algoritma penelusuran graph<br/>
 
-#### 2. ...
+#### 1. Depth First Search (DFS)
 
-#### 3. ...
+Depth First Search merupakan algoritma penelusuran graph yang bekerja dengan mengunjungi simpul sedalam mungkin sebelum kembali ke simpul sebelumnya untuk mencari jalur lain. Algoritma ini dapat diimplementasikan menggunakan rekursi atau stack. DFS menggunakan penanda visited untuk menghindari kunjungan berulang pada simpul yang sudah diproses [1].
+
+#### 2. Breadth First Search (BFS)
+
+Breadth First Search merupakan algoritma penelusuran graph yang mengunjungi simpul berdasarkan tingkat atau jarak dari simpul awal. Algoritma ini menggunakan struktur data queue dengan prinsip First In First Out (FIFO) untuk mengatur urutan kunjungan. BFS dapat digunakan untuk menemukan jalur terpendek berdasarkan jumlah sisi pada graph tidak berbobot [2].
+
+#### 3. Implementasi Graph Menggunakan C++
+
+Implementasi graph dalam bahasa C++ dapat dilakukan dengan menggunakan struktur data struct, pointer, dan linked list untuk menyimpan hubungan antarsimpul. Penggunaan pointer memungkinkan setiap simpul terhubung secara dinamis, sedangkan fungsi digunakan untuk mengelola proses penambahan simpul, penghubungan simpul, serta penelusuran menggunakan DFS dan BFS. Pendekatan ini mempermudah pengelolaan graph dan penerapan algoritma penelusuran [2].
 
 ## Guided
 
@@ -435,24 +441,17 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided 1_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 1_1](https://github.com/akhsansabili3370-design/109082500062_Akhsan-Sabili-STRUKTUR_DATA/blob/main/MODUL_14/screenshot/ss_1.png)
 
-contoh :
-![Screenshot Output Unguided 1_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided1-1.png)
-
-##### Output 2
-
-![Screenshot Output Unguided 1_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
 
 Program diatas membuat graph tidak berarah dengan adjacency list berbasis linked list: tiap simpul menyimpan karakter, penanda visited, dan daftar tetangganya. InsertNode menambah simpul, ConnectNode menghubungkan dua simpul dengan sisi dua arah, dan PrintInfoGraph mencetak tiap simpul beserta tetangganya. PrintDFS menelusuri sedalam mungkin lewat rekursi, sedangkan PrintBFS menelusuri per lapis memakai queue. Di main, simpul A–H dibuat dan dihubungkan sesuai Gambar 14-14, lalu hasil DFS dan BFS dari A dicetak.
 
 
 ## Kesimpulan
 
-...
+Berdasarkan praktikum modul 14 ini, dapat disimpulkan bahwa struktur data graph dapat diimplementasikan menggunakan adjacency list berbasis linked list untuk merepresentasikan hubungan antarsimpul secara dinamis. Pada bagian guided, graph dibentuk menggunakan enam simpul dengan delapan sisi, sedangkan pada bagian unguided digunakan delapan simpul yang saling terhubung untuk menerapkan algoritma DFS dan BFS. Algoritma DFS melakukan penelusuran secara mendalam menggunakan rekursi, sementara BFS melakukan penelusuran berdasarkan tingkat menggunakan queue. Penggunaan penanda visited membantu mencegah kunjungan berulang pada simpul yang telah diproses.
 
 ## Referensi
+[1] T. H. Cormen, C. E. Leiserson, R. L. Rivest, dan C. Stein, Introduction to Algorithms, 4th ed. Cambridge, MA: MIT Press, 2022.
 
-[1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN.
-<br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>...
+<br>[2] R. Sedgewick dan K. Wayne, Algorithms, 4th ed. Boston, MA: Addison-Wesley Professional, 2011.
